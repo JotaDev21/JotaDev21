@@ -1,0 +1,27 @@
+name: Daily profile activity
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update activity file
+        run: |
+          mkdir -p activity
+          date -u +%F > activity/last-active.txt
+          echo "JotaDev21" >> activity/last-active.txt
+      - name: Commit
+        run: |
+          git config user.name "JotaDev21"
+          git config user.email "jhonnyandrey122@gmail.com"
+          git add activity/last-active.txt
+          git diff --cached --quiet || git commit -m "chore: atividade diária $(date -u +%F)"
+          git push
