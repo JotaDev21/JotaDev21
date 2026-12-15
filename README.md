@@ -12,10 +12,6 @@ Sou estudante de Engenharia de Software na Universidade Positivo e desenvolvo ap
 
 Gosto de pegar um problema concreto de um negócio, como o cliente que fica sem resposta no WhatsApp ou o lead que ninguém retornou, e transformar em algo que funciona sozinho e dá pra testar. Cada projeto aqui tem um README dizendo o que já foi testado e o que ainda não foi.
 
-Na **Green Village Mobile Homes** (dez/2025 a nov/2026) fiz o site de logística em Next.js, NestJS, PostgreSQL e Redis, com mapa de navios ao vivo e cálculo de frete, um editor de vídeo que construí sozinho (284 commits) e um scraper que encontrava anúncios de casas móveis usadas para a captação de clientes.
-
-**Agora:** procurando vaga de dev júnior (remoto, híbrido ou presencial em Curitiba e região) e montando automações com n8n para comércios locais.
-
 ### Ferramentas
 
 | | |
@@ -72,5 +68,3 @@ Também: <a href="https://github.com/JotaDev21/monitor-cotacoes-n8n">Monitor de 
 I'm a Software Engineering student at Universidade Positivo in Brazil, and I build Android apps, web applications and AI automations.
 
 I like taking a real business problem, like a customer left without a reply on WhatsApp or a lead nobody followed up on, and turning it into something that runs on its own and can be tested. Every project here has a README that says what has been tested and what hasn't.
-
-At **Green Village Mobile Homes** (Dec 2025 to Nov 2026) I built the logistics site in Next.js, NestJS, PostgreSQL and Redis, with a live ship map and freight quotes, a video editor I built on my own (284 commits), and a scraper that found used mobile home listings for lead generation.
