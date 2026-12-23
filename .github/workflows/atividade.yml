@@ -1,0 +1,41 @@
+name: Atividade do perfil
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # todo dia, 6h17 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/atividade.py"
+      - "scripts/movimento.py"
+      - "scripts/glifos.json"
+      - ".github/workflows/atividade.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atividade
+  cancel-in-progress: true
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Redesenhar o gráfico
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/atividade.py
+      - name: Salvar se mudou
+        run: |
+          git add assets/atividade.svg assets/atividade-celular.svg
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza o gráfico de atividade"
+          git pull --rebase --quiet
+          git push
